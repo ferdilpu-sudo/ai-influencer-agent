@@ -1,0 +1,7 @@
+name: analytics_cycle
+description: Ambil metrik, tafsirkan, lalu ubah strategi berdasarkan data.
+schedule: {cron: "37 22 * * *"}
+steps:
+  - {name: ambil metrik, uses: analyst.collect, on_error: continue}
+  - {name: analisis, uses: analyst.analyze, on_error: continue}
+  - {name: optimasi, uses: growth-optimizer.run}

@@ -1,0 +1,10 @@
+name: daily_cycle
+description: Nilai situasi, riset bila perlu, tentukan ide, produksi sampai terjadwal.
+schedule: {cron: "7 6 * * *"}
+steps:
+  - {name: nilai situasi, uses: director.assess}
+  - {name: riset, uses: research.run, when: research_needed, on_error: continue}
+  - {name: strategi, uses: strategy.run, when: strategy_needed, on_error: continue}
+  - {name: ide dan seleksi, uses: ideation.run, when: production_needed, on_error: continue}
+  # Selalu jalan: melanjutkan konten yang tertunda dari siklus sebelumnya.
+  - {name: produksi, uses: pipeline.run_all}

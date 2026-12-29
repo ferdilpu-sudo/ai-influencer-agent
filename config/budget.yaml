@@ -1,0 +1,11 @@
+# Semua angka dalam USD. Batas dicek SEBELUM setiap panggilan berbayar.
+daily_limit: 10.0
+monthly_limit: 200.0
+daily_by_category:
+  llm: 4.0
+  image: 3.0
+  video: 5.0
+max_image_cost: 0.20        # per gambar
+max_video_cost: 1.50        # per klip
+retry_limit: 2              # ulang per aset / per permintaan
+provider_fallback_limit: 2  # berapa kali boleh pindah provider

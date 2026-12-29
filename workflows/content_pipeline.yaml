@@ -1,0 +1,8 @@
+name: content_pipeline
+description: Satu konten dari ide sampai terjadwal. Setiap langkah aman diulang.
+steps:
+  - {name: sesuaikan anggaran, uses: content.fit_budget}
+  - {name: brief, uses: creative-director.brief}
+  - {name: aset dan QC visual, uses: producer.assets}
+  - {name: caption dan QC konten, uses: publisher.captions}
+  - {name: jadwalkan, uses: publisher.schedule}

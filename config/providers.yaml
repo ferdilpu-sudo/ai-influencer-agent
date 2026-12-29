@@ -1,0 +1,21 @@
+# Urutan = prioritas. Router pindah ke berikutnya bila gagal / terlalu mahal.
+image:
+  - name: gemini
+    options: {model: gemini-3.1-flash-image, image_size: 2K, price_per_image: 0.101}
+  - name: gemini
+    options: {model: gemini-3.1-flash-lite-image, image_size: 1K, price_per_image: 0.034}
+video:
+  - name: gemini_omni
+    # Harga resmi yang terlihat ~0.07/detik; dipakai 0.10 agar estimasi konservatif.
+    options: {model: gemini-omni-1.2-flash, resolution: 1080p, price_per_second: 0.10}
+  - name: local_motion        # gratis: zoom/pan dari foto lewat ffmpeg
+    options: {}
+research:
+  - name: claude_web
+    options: {}
+circuit_breaker:
+  failures: 3
+  cooldown_minutes: 60
+polling:
+  interval_seconds: 10
+  timeout_seconds: 900

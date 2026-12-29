@@ -1,0 +1,26 @@
+visual:                 # skor 0-10 dari pemeriksa visual
+  identity_match: 7.5
+  anatomy: 7.0
+  realism: 7.0
+  composition: 6.0
+  artifacts: 7.0        # 10 = bersih
+  outfit: 6.0
+content:
+  hook: 6.0
+  coherence: 6.5
+  relevance: 6.5
+  brand: 7.0
+  caption: 6.5
+image:
+  min_width: 1080
+  min_stddev: 8.0       # menolak gambar polos/kosong
+video:
+  min_seconds: 3
+  max_seconds: 90
+  width: 1080
+  height: 1920
+banned_phrases: ["dijamin sembuh", "pasti untung", "100% ampuh"]
+# Selalu ditambahkan ke caption; QC menolak konten tanpa teks ini.
+disclosure:
+  text: "✨ Persona virtual buatan AI"
+  hashtags: ["#AIInfluencer"]

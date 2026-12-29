@@ -1,0 +1,6 @@
+name: publish_queue
+description: Cocokkan status posting yang menggantung, lalu terbitkan yang jatuh tempo.
+schedule: {cron: "*/15 * * * *"}
+steps:
+  - {name: cocokkan status, uses: publisher.reconcile, on_error: continue}
+  - {name: terbitkan, uses: publisher.publish_due}
